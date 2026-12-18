@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "JIB online banking helper",
+  "version": "0.6.0",
+  "description": "Two-screen CliQ payments with saved contacts, a CliQ button in the top bar, and pasting into the login password field.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://islamicbank.com.jo/*", "https://www.islamicbank.com.jo/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://islamicbank.com.jo/*", "https://www.islamicbank.com.jo/*"],
+      "js": ["jib.user.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
